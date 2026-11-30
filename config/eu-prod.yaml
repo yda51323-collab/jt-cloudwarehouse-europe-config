@@ -1,0 +1,36 @@
+service:
+  name: JT-CloudWarehouse-Europe
+  cluster: eu-west-1
+  env: prod
+  region: eu-west
+
+warehouse:
+  code: EUWH-WEST-03
+  timezone: Europe/Amsterdam
+  capacity_pallet: 12800
+
+mq:
+  brokers:
+    - mq-eu-west-01.internal:9092
+    - mq-eu-west-02.internal:9092
+    - mq-eu-west-03.internal:9092
+  topic: jt.cw.eu.inbound.instruction.v4
+  outbound_topic: jt.cw.eu.outbound.confirm.v4
+  group: cw-eu-west-consumer
+
+settle:
+  endpoint: https://settle-eu.internal/api/v3
+  app_key: int_4c8e1f7a9b2d0356ce81a0f4d7b92e63
+  app_secret: int_a70d3e9c5b1f8246df03c7a1e8b4d925
+
+network:
+  cidr: 203.0.113.0/26
+  nat_gateway: 203.0.113.9
+  bastion: 203.0.113.17
+
+ops:
+  contact: 张伟
+  mobile: 13856286288
+  id_no: 320102199003121234
+  payroll_card: 6222021234567890
+  office: 北京市朝阳区建国路88号
